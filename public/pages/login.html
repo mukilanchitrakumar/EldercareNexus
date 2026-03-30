@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In – ElderCare Nexus</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 20% 50%, rgba(30,144,255,0.15) 0%, transparent 60%), var(--gradient-bg)">
+
+  <div style="width:100%;max-width:440px" class="fade-in">
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <a href="/" style="text-decoration:none">
+        <div style="width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#1E90FF,#2ECC71);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px;">🏥</div>
+        <div style="font-size:22px;font-weight:800;letter-spacing:-0.5px">ElderCare <span style="color:var(--primary)">Nexus</span></div>
+      </a>
+      <p style="color:rgba(255,255,255,0.5);margin-top:6px;font-size:15px">Welcome back! Sign in to your account</p>
+    </div>
+
+    <!-- Card -->
+    <div class="glass-card-strong p-8">
+      <h1 style="font-size:24px;font-weight:800;margin-bottom:24px;text-align:center">Sign In</h1>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-input" type="email" id="email" placeholder="your@email.com" autocomplete="email" required>
+        </div>
+        <div class="form-group" style="position:relative">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-input" type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button type="button" data-toggle-password="password" style="position:absolute;right:14px;top:42px;background:none;border:none;cursor:pointer;font-size:18px;color:rgba(255,255,255,0.5)">👁️</button>
+        </div>
+
+        <div class="flex-between mb-6">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:rgba(255,255,255,0.7)">
+            <input type="checkbox" style="accent-color:var(--primary);width:16px;height:16px"> Remember me
+          </label>
+          <a href="#" style="font-size:14px;color:var(--primary-light);text-decoration:none">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary w-full" style="width:100%;font-size:17px;padding:16px">Sign In</button>
+      </form>
+
+      <div style="text-align:center;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1)">
+        <p style="color:rgba(255,255,255,0.6);font-size:15px">
+          Don't have an account? <a href="/pages/signup.html" style="color:var(--primary-light);font-weight:600;text-decoration:none">Create one</a>
+        </p>
+      </div>
+
+      <!-- Demo Login -->
+      <div style="margin-top:16px;padding:14px;background:rgba(30,144,255,0.08);border-radius:12px;border:1px solid rgba(30,144,255,0.2)">
+        <p style="font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:8px;font-weight:600">🎯 Quick Demo</p>
+        <div class="flex gap-2 flex-wrap">
+          <button onclick="demoLogin('patient')" class="chip" style="font-size:12px;padding:6px 12px">👤 Patient</button>
+          <button onclick="demoLogin('doctor')" class="chip" style="font-size:12px;padding:6px 12px">👨‍⚕️ Doctor</button>
+          <button onclick="demoLogin('admin')" class="chip" style="font-size:12px;padding:6px 12px">🛡️ Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/scripts/app.js"></script>
+  <script src="/scripts/auth.js"></script>
+  <script>
+    async function demoLogin(role) {
+      const users = {
+        patient: { email: 'patient@demo.com', password: 'Demo@1234' },
+        doctor: { email: 'doctor@demo.com', password: 'Demo@1234' },
+        admin: { email: 'admin@demo.com', password: 'Demo@1234' }
+      };
+      const user = users[role];
+      document.getElementById('email').value = user.email;
+      document.getElementById('password').value = user.password;
+      document.getElementById('login-form').dispatchEvent(new Event('submit'));
+    }
+  </script>
+</body>
+</html>

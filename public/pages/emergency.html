@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency SOS – ElderCare Nexus</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="flex items-center gap-3"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1E90FF,#2ECC71);display:flex;align-items:center;justify-content:center;">🏥</div><span style="font-size:16px;font-weight:800">ElderCare<span style="color:var(--primary)"> Nexus</span></span></div></div>
+    <nav class="sidebar-nav">
+      <a href="/pages/dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <div class="nav-section-title">Health</div>
+      <a href="/pages/medical.html" class="nav-item"><span class="icon">🏥</span>Medical Records</a>
+      <a href="/pages/medicines.html" class="nav-item"><span class="icon">💊</span>Medicines</a>
+      <a href="/pages/emergency.html" class="nav-item active"><span class="icon">🚨</span>Emergency SOS</a>
+      <div class="nav-section-title">Care</div>
+      <a href="/pages/doctor.html" class="nav-item"><span class="icon">👨‍⚕️</span>Doctors</a>
+      <div class="nav-section-title">Finance</div>
+      <a href="/pages/finance.html" class="nav-item"><span class="icon">💰</span>Finance</a>
+      <div class="nav-section-title">More</div>
+      <a href="/pages/community.html" class="nav-item"><span class="icon">👥</span>Community</a>
+      <a href="/pages/profile.html" class="nav-item"><span class="icon">👤</span>Profile</a>
+      <div style="margin-top:16px;padding:12px"><button data-logout class="btn-ghost" style="width:100%;font-size:14px;padding:10px">🚪 Logout</button></div>
+    </nav>
+  </aside>
+
+  <header class="topbar">
+    <button id="menu-toggle" style="background:none;border:none;color:white;font-size:22px;cursor:pointer">☰</button>
+    <div style="flex:1"><h1 class="page-title">Emergency SOS</h1><p style="font-size:13px;color:rgba(255,255,255,0.5)">One tap emergency alert to your care network</p></div>
+  </header>
+
+  <main class="main-content">
+    <div class="grid-2 mb-6">
+      <!-- SOS Button Area -->
+      <div class="glass-card p-8 flex-col flex-center" style="text-align:center;background:rgba(231,76,60,0.05);border-color:rgba(231,76,60,0.2)">
+        <h2 style="font-size:22px;font-weight:700;margin-bottom:8px">Emergency Alert</h2>
+        <p style="color:rgba(255,255,255,0.5);font-size:14px;margin-bottom:32px">Press and hold the button below to trigger an emergency SOS. Your location will be shared with all emergency contacts.</p>
+        <button id="sos-btn" class="btn-sos" onmousedown="startSOS()" onmouseup="cancelSOS()" ontouchstart="startSOS(event)" ontouchend="cancelSOS()">
+          🚨<br>SOS<br><span style="font-size:11px;font-weight:500">Hold 3 sec</span>
+        </button>
+        <p style="margin-top:24px;font-size:13px;color:rgba(255,255,255,0.4)" id="sos-status">Press and hold for 3 seconds to activate</p>
+
+        <!-- Location Status -->
+        <div id="location-info" class="mt-4 p-3" style="background:rgba(255,255,255,0.06);border-radius:12px;width:100%">
+          <div style="font-size:13px;color:rgba(255,255,255,0.5)" id="location-text">📍 Location: Not detected</div>
+        </div>
+      </div>
+
+      <!-- Emergency Contacts -->
+      <div class="glass-card p-6">
+        <div class="flex-between mb-4">
+          <h3 class="section-title">Emergency Contacts</h3>
+          <button onclick="openModal('add-contact-modal')" class="btn-primary" style="padding:8px 16px;font-size:13px">+ Add</button>
+        </div>
+        <div id="contacts-list">
+          <div style="text-align:center;padding:20px;color:rgba(255,255,255,0.4)">Loading...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emergency Info -->
+    <div class="grid-3">
+      <div class="glass-card p-5 text-center">
+        <div style="font-size:36px;margin-bottom:12px">🏥</div>
+        <div style="font-weight:700;margin-bottom:6px">Nearest Hospital</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5)">Apollo Hospitals<br>2 km away</div>
+        <a href="tel:1800-123-4567" class="btn-primary" style="display:block;width:100%;padding:10px;font-size:14px;margin-top:12px;text-decoration:none;text-align:center">📞 Call</a>
+      </div>
+      <div class="glass-card p-5 text-center">
+        <div style="font-size:36px;margin-bottom:12px">🚑</div>
+        <div style="font-weight:700;margin-bottom:6px">Ambulance</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5)">National Emergency<br>Response</div>
+        <a href="tel:108" class="btn-danger" style="display:block;width:100%;padding:10px;font-size:14px;margin-top:12px;text-decoration:none;text-align:center">📞 Call 108</a>
+      </div>
+      <div class="glass-card p-5 text-center">
+        <div style="font-size:36px;margin-bottom:12px">👮</div>
+        <div style="font-weight:700;margin-bottom:6px">Police</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5)">Emergency Police<br>Response</div>
+        <a href="tel:100" class="btn-ghost" style="display:block;width:100%;padding:10px;font-size:14px;margin-top:12px;text-decoration:none;text-align:center">📞 Call 100</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Contact Modal -->
+  <div class="modal-overlay" id="add-contact-modal">
+    <div class="modal-box">
+      <div class="flex-between mb-6"><h2 style="font-size:20px;font-weight:700">Add Emergency Contact</h2><button onclick="closeModal('add-contact-modal')" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:22px;cursor:pointer">×</button></div>
+      <form id="add-contact-form">
+        <div class="form-group"><label class="form-label">Full Name *</label><input id="ec-name" class="form-input" type="text" placeholder="Contact's full name" required></div>
+        <div class="form-group"><label class="form-label">Phone Number *</label><input id="ec-phone" class="form-input" type="tel" placeholder="+91 98765 43210" required></div>
+        <div class="form-group"><label class="form-label">Relationship</label>
+          <select id="ec-rel" class="form-input">
+            <option value="Spouse">Spouse</option><option value="Child">Child</option>
+            <option value="Sibling">Sibling</option><option value="Friend">Friend</option>
+            <option value="Caregiver">Caregiver</option><option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="flex gap-3">
+          <button type="button" onclick="closeModal('add-contact-modal')" class="btn-ghost" style="flex:1;padding:14px">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex:2;padding:14px">Save Contact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/scripts/app.js"></script>
+  <script src="/scripts/emergency.js"></script>
+</body>
+</html>

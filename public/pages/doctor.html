@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors & Appointments – ElderCare Nexus</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="flex items-center gap-3"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1E90FF,#2ECC71);display:flex;align-items:center;justify-content:center;">🏥</div><span style="font-size:16px;font-weight:800">ElderCare<span style="color:var(--primary)"> Nexus</span></span></div></div>
+    <nav class="sidebar-nav">
+      <a href="/pages/dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <div class="nav-section-title">Health</div>
+      <a href="/pages/medical.html" class="nav-item"><span class="icon">🏥</span>Medical Records</a>
+      <a href="/pages/medicines.html" class="nav-item"><span class="icon">💊</span>Medicines</a>
+      <a href="/pages/emergency.html" class="nav-item"><span class="icon">🚨</span>Emergency SOS</a>
+      <div class="nav-section-title">Care</div>
+      <a href="/pages/doctor.html" class="nav-item active"><span class="icon">👨‍⚕️</span>Doctors</a>
+      <div class="nav-section-title">Finance</div>
+      <a href="/pages/finance.html" class="nav-item"><span class="icon">💰</span>Finance</a>
+      <div class="nav-section-title">More</div>
+      <a href="/pages/community.html" class="nav-item"><span class="icon">👥</span>Community</a>
+      <a href="/pages/profile.html" class="nav-item"><span class="icon">👤</span>Profile</a>
+      <div style="margin-top:16px;padding:12px"><button data-logout class="btn-ghost" style="width:100%;font-size:14px;padding:10px">🚪 Logout</button></div>
+    </nav>
+  </aside>
+  <header class="topbar">
+    <button id="menu-toggle" style="background:none;border:none;color:white;font-size:22px;cursor:pointer">☰</button>
+    <div style="flex:1"><h1 class="page-title">Doctors & Appointments</h1><p style="font-size:13px;color:rgba(255,255,255,0.5)">Find doctors and manage appointments</p></div>
+    <div class="flex gap-3">
+      <button onclick="showTab('doctors')" class="chip active" id="tab-doctors">🔍 Find Doctors</button>
+      <button onclick="showTab('appointments')" class="chip" id="tab-appointments">📅 My Appointments</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Doctors Tab -->
+    <div id="tab-doctors-content">
+      <div class="glass-card p-4 mb-6 flex flex-wrap gap-4">
+        <input id="search-doctor" class="form-input" style="flex:1;min-width:200px;padding:10px 16px" placeholder="🔍 Search doctors by name...">
+        <select id="filter-spec" class="form-input" style="width:200px;padding:10px 16px" onchange="loadDoctors()">
+          <option value="">All Specializations</option>
+          <option>Cardiologist</option><option>General Physician</option><option>Orthopedic</option>
+          <option>Neurologist</option><option>Ophthalmologist</option><option>Dermatologist</option>
+          <option>Diabetologist</option><option>Psychiatrist</option><option>Urologist</option>
+        </select>
+      </div>
+
+      <!-- Featured Doctors (mock + real) -->
+      <div id="doctors-grid">
+        <div style="text-align:center;padding:40px;color:rgba(255,255,255,0.4)"><div style="font-size:48px;margin-bottom:12px">👨‍⚕️</div><p>Loading doctors...</p></div>
+      </div>
+    </div>
+
+    <!-- Appointments Tab -->
+    <div id="tab-appointments-content" style="display:none">
+      <div id="appointments-list">
+        <div style="text-align:center;padding:40px;color:rgba(255,255,255,0.4)">Loading appointments...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Book Appointment Modal -->
+  <div class="modal-overlay" id="book-modal">
+    <div class="modal-box">
+      <div class="flex-between mb-6"><h2 style="font-size:20px;font-weight:700">Book Appointment</h2><button onclick="closeModal('book-modal')" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:22px;cursor:pointer">×</button></div>
+      <div id="booking-doctor-info" class="glass-card p-4 mb-4 flex items-center gap-3"></div>
+      <form id="book-form">
+        <div class="form-group">
+          <label class="form-label">Consultation Type</label>
+          <div class="flex gap-3">
+            <label style="flex:1;cursor:pointer"><input type="radio" name="appt-type" value="in_person" checked style="display:none" onchange="updateTypeUI(this)"><div class="glass-card p-3 text-center" id="type-in_person" style="border-color:var(--primary)"><div style="font-size:20px">🏥</div><div style="font-size:13px;font-weight:600;margin-top:4px">In-Person</div></div></label>
+            <label style="flex:1;cursor:pointer"><input type="radio" name="appt-type" value="video" style="display:none" onchange="updateTypeUI(this)"><div class="glass-card p-3 text-center" id="type-video"><div style="font-size:20px">📹</div><div style="font-size:13px;font-weight:600;margin-top:4px">Video Call</div></div></label>
+            <label style="flex:1;cursor:pointer"><input type="radio" name="appt-type" value="phone" style="display:none" onchange="updateTypeUI(this)"><div class="glass-card p-3 text-center" id="type-phone"><div style="font-size:20px">📞</div><div style="font-size:13px;font-weight:600;margin-top:4px">Phone</div></div></label>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">Date *</label><input id="appt-date" class="form-input" type="date" required></div>
+          <div class="form-group"><label class="form-label">Time *</label>
+            <select id="appt-time" class="form-input">
+              <option value="09:00">09:00 AM</option><option value="09:30">09:30 AM</option>
+              <option value="10:00">10:00 AM</option><option value="10:30">10:30 AM</option>
+              <option value="11:00">11:00 AM</option><option value="11:30">11:30 AM</option>
+              <option value="14:00">02:00 PM</option><option value="14:30">02:30 PM</option>
+              <option value="15:00">03:00 PM</option><option value="16:00">04:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Describe Symptoms</label><textarea id="appt-symptoms" class="form-input" rows="3" style="resize:vertical" placeholder="What are your main complaints or symptoms?"></textarea></div>
+        <div class="form-group"><label class="form-label">Additional Notes</label><input id="appt-notes" class="form-input" type="text" placeholder="Any specific requirements..."></div>
+        <div class="flex gap-3">
+          <button type="button" onclick="closeModal('book-modal')" class="btn-ghost" style="flex:1;padding:14px">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex:2;padding:14px">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/scripts/app.js"></script>
+  <script src="/scripts/doctor.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicines – ElderCare Nexus</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="flex items-center gap-3"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1E90FF,#2ECC71);display:flex;align-items:center;justify-content:center;">🏥</div><span style="font-size:16px;font-weight:800">ElderCare<span style="color:var(--primary)"> Nexus</span></span></div></div>
+    <nav class="sidebar-nav">
+      <a href="/pages/dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <div class="nav-section-title">Health</div>
+      <a href="/pages/medical.html" class="nav-item"><span class="icon">🏥</span>Medical Records</a>
+      <a href="/pages/medicines.html" class="nav-item active"><span class="icon">💊</span>Medicines</a>
+      <a href="/pages/emergency.html" class="nav-item"><span class="icon">🚨</span>Emergency SOS</a>
+      <div class="nav-section-title">Care</div>
+      <a href="/pages/doctor.html" class="nav-item"><span class="icon">👨‍⚕️</span>Doctors</a>
+      <div class="nav-section-title">Finance</div>
+      <a href="/pages/finance.html" class="nav-item"><span class="icon">💰</span>Finance</a>
+      <div class="nav-section-title">More</div>
+      <a href="/pages/community.html" class="nav-item"><span class="icon">👥</span>Community</a>
+      <a href="/pages/profile.html" class="nav-item"><span class="icon">👤</span>Profile</a>
+      <div style="margin-top:16px;padding:12px"><button data-logout class="btn-ghost" style="width:100%;font-size:14px;padding:10px">🚪 Logout</button></div>
+    </nav>
+  </aside>
+
+  <header class="topbar">
+    <button id="menu-toggle" style="background:none;border:none;color:white;font-size:22px;cursor:pointer">☰</button>
+    <div style="flex:1"><h1 class="page-title">Medicine Manager</h1><p style="font-size:13px;color:rgba(255,255,255,0.5)">Track and manage your medications</p></div>
+    <button onclick="openModal('add-medicine-modal')" class="btn-accent" style="padding:10px 20px;font-size:14px">+ Add Medicine</button>
+  </header>
+
+  <main class="main-content">
+    <!-- Quick Stats -->
+    <div class="grid-4 mb-6">
+      <div class="stat-card text-center"><div style="font-size:28px;margin-bottom:8px">💊</div><div style="font-size:28px;font-weight:800;color:var(--accent)" id="total-meds">0</div><div style="font-size:13px;color:rgba(255,255,255,0.4)">Active Medicines</div></div>
+      <div class="stat-card text-center"><div style="font-size:28px;margin-bottom:8px">✅</div><div style="font-size:28px;font-weight:800;color:var(--primary)" id="taken-today">0</div><div style="font-size:13px;color:rgba(255,255,255,0.4)">Taken Today</div></div>
+      <div class="stat-card text-center"><div style="font-size:28px;margin-bottom:8px">⏰</div><div style="font-size:28px;font-weight:800;color:#e67e22" id="pending-today">0</div><div style="font-size:13px;color:rgba(255,255,255,0.4)">Pending Today</div></div>
+      <div class="stat-card text-center"><div style="font-size:28px;margin-bottom:8px">🔴</div><div style="font-size:28px;font-weight:800;color:var(--danger)" id="low-stock">0</div><div style="font-size:13px;color:rgba(255,255,255,0.4)">Low Stock</div></div>
+    </div>
+
+    <!-- Medicines List -->
+    <div class="glass-card p-6">
+      <div class="flex-between mb-6">
+        <h2 class="section-title">Your Medications</h2>
+        <div class="flex gap-3">
+          <button onclick="filterMeds('active')" class="chip active" id="filter-active">Active</button>
+          <button onclick="filterMeds('all')" class="chip" id="filter-all">All</button>
+        </div>
+      </div>
+      <div id="medicines-list">
+        <div style="text-align:center;padding:40px;color:rgba(255,255,255,0.4)"><div style="font-size:48px;margin-bottom:12px">💊</div><p>Loading medicines...</p></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Medicine Modal -->
+  <div class="modal-overlay" id="add-medicine-modal">
+    <div class="modal-box">
+      <div class="flex-between mb-6"><h2 style="font-size:20px;font-weight:700">Add Medicine</h2><button onclick="closeModal('add-medicine-modal')" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:22px;cursor:pointer">×</button></div>
+      <form id="add-medicine-form">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Medicine Name *</label>
+            <input id="med-name" class="form-input" type="text" placeholder="e.g. Metformin" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Generic Name</label>
+            <input id="med-generic" class="form-input" type="text" placeholder="e.g. Metformin HCl">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Dosage *</label>
+            <input id="med-dosage" class="form-input" type="text" placeholder="e.g. 500mg" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Frequency</label>
+            <select id="med-frequency" class="form-input">
+              <option value="once_daily">Once Daily</option>
+              <option value="twice_daily">Twice Daily</option>
+              <option value="thrice_daily">Three Times Daily</option>
+              <option value="every_6hrs">Every 6 Hours</option>
+              <option value="weekly">Weekly</option>
+              <option value="as_needed">As Needed</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reminder Times (comma separated)</label>
+          <input id="med-times" class="form-input" type="text" placeholder="e.g. 08:00, 14:00, 20:00">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Instructions</label>
+          <input id="med-instructions" class="form-input" type="text" placeholder="e.g. Take with food, After meal">
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Prescribed By</label>
+            <input id="med-prescribed" class="form-input" type="text" placeholder="Doctor name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock (tablets)</label>
+            <input id="med-stock" class="form-input" type="number" placeholder="30" min="0">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Start Date</label>
+            <input id="med-start" class="form-input" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label">End Date</label>
+            <input id="med-end" class="form-input" type="date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Color Tag</label>
+          <div class="flex gap-3">
+            <input id="med-color" type="color" value="#1E90FF" style="width:48px;height:40px;border:none;border-radius:8px;cursor:pointer;background:none">
+            <span style="font-size:13px;color:rgba(255,255,255,0.5);align-self:center">Choose a color for easy identification</span>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <button type="button" onclick="closeModal('add-medicine-modal')" class="btn-ghost" style="flex:1;padding:14px">Cancel</button>
+          <button type="submit" class="btn-accent" style="flex:2;padding:14px">Add Medicine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/scripts/app.js"></script>
+  <script src="/scripts/medicine.js"></script>
+</body>
+</html>

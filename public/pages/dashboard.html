@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – ElderCare Nexus</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="flex items-center gap-3">
+        <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1E90FF,#2ECC71);display:flex;align-items:center;justify-content:center;font-size:18px">🏥</div>
+        <span style="font-size:16px;font-weight:800">ElderCare <span style="color:var(--primary)">Nexus</span></span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/pages/dashboard.html" class="nav-item active"><span class="icon">📊</span>Dashboard</a>
+      <div class="nav-section-title">Health</div>
+      <a href="/pages/medical.html" class="nav-item"><span class="icon">🏥</span>Medical Records</a>
+      <a href="/pages/medicines.html" class="nav-item"><span class="icon">💊</span>Medicines</a>
+      <a href="/pages/emergency.html" class="nav-item"><span class="icon">🚨</span>Emergency SOS</a>
+      <div class="nav-section-title">Care</div>
+      <a href="/pages/doctor.html" class="nav-item"><span class="icon">👨‍⚕️</span>Doctors</a>
+      <div class="nav-section-title">Finance</div>
+      <a href="/pages/finance.html" class="nav-item"><span class="icon">💰</span>Finance</a>
+      <div class="nav-section-title">More</div>
+      <a href="/pages/community.html" class="nav-item"><span class="icon">👥</span>Community</a>
+      <a href="/pages/profile.html" class="nav-item"><span class="icon">👤</span>Profile</a>
+      <div id="admin-link" style="display:none"><a href="/pages/admin.html" class="nav-item"><span class="icon">🛡️</span>Admin</a></div>
+      <div style="margin-top:16px;padding:12px">
+        <button data-logout class="btn-ghost" style="width:100%;font-size:14px;padding:10px">🚪 Logout</button>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button id="menu-toggle" style="background:none;border:none;color:white;font-size:22px;cursor:pointer;display:none" class="md:hidden">☰</button>
+    <div style="flex:1">
+      <h1 id="page-greeting" class="page-title" style="font-size:20px">Good Morning 👋</h1>
+      <p style="font-size:13px;color:rgba(255,255,255,0.5)" id="page-date"></p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="startVoice()" style="background:rgba(30,144,255,0.15);border:1px solid rgba(30,144,255,0.3);color:var(--primary-light);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:13px;font-weight:600">🎤 Voice</button>
+      <a href="/pages/emergency.html" style="background:rgba(231,76,60,0.15);border:1px solid rgba(231,76,60,0.3);color:#ff6b5a;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:13px;font-weight:600;text-decoration:none">🚨 SOS</a>
+      <div class="avatar" data-user-initials style="cursor:pointer" onclick="window.location.href='/pages/profile.html'">?</div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Welcome Banner -->
+    <div class="glass-card-strong p-6 mb-6" style="background:linear-gradient(135deg,rgba(30,144,255,0.15),rgba(46,204,113,0.08))">
+      <div class="flex-between flex-wrap gap-4">
+        <div>
+          <h2 style="font-size:22px;font-weight:700;margin-bottom:6px">Welcome back, <span id="user-name" style="color:var(--primary)">User</span>!</h2>
+          <p style="color:rgba(255,255,255,0.6);font-size:15px" id="welcome-sub">Here's your health summary for today</p>
+        </div>
+        <div id="user-role-badge" class="badge badge-primary" style="padding:8px 16px;font-size:14px">Patient</div>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="grid-4 mb-6" id="stats-grid">
+      <div class="stat-card">
+        <div class="flex-between mb-3"><span style="font-size:13px;color:rgba(255,255,255,0.5);font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Medical Records</span><span style="font-size:22px">🏥</span></div>
+        <div style="font-size:32px;font-weight:800;color:var(--primary)" id="stat-records">—</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:6px">Total records</div>
+      </div>
+      <div class="stat-card">
+        <div class="flex-between mb-3"><span style="font-size:13px;color:rgba(255,255,255,0.5);font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Medicines</span><span style="font-size:22px">💊</span></div>
+        <div style="font-size:32px;font-weight:800;color:var(--accent)" id="stat-medicines">—</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:6px">Active medications</div>
+      </div>
+      <div class="stat-card">
+        <div class="flex-between mb-3"><span style="font-size:13px;color:rgba(255,255,255,0.5);font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Appointments</span><span style="font-size:22px">📅</span></div>
+        <div style="font-size:32px;font-weight:800;color:#e67e22" id="stat-appointments">—</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:6px">Upcoming</div>
+      </div>
+      <div class="stat-card">
+        <div class="flex-between mb-3"><span style="font-size:13px;color:rgba(255,255,255,0.5);font-weight:600;text-transform:uppercase;letter-spacing:0.5px">Monthly Spend</span><span style="font-size:22px">💰</span></div>
+        <div style="font-size:28px;font-weight:800;color:#9b59b6" id="stat-expenses">—</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:6px">Healthcare this month</div>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid-2 mb-6">
+      <!-- Today's Medicines -->
+      <div class="glass-card p-6">
+        <div class="flex-between mb-4">
+          <h3 class="section-title">Today's Medicines</h3>
+          <a href="/pages/medicines.html" style="color:var(--primary-light);font-size:13px;text-decoration:none;font-weight:600">View all →</a>
+        </div>
+        <div id="today-medicines">
+          <div style="text-align:center;padding:20px;color:rgba(255,255,255,0.4)">
+            <div style="font-size:36px;margin-bottom:8px">💊</div>
+            <p>Loading medicines...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Appointments -->
+      <div class="glass-card p-6">
+        <div class="flex-between mb-4">
+          <h3 class="section-title">Upcoming Appointments</h3>
+          <a href="/pages/doctor.html" style="color:var(--primary-light);font-size:13px;text-decoration:none;font-weight:600">Book →</a>
+        </div>
+        <div id="upcoming-appointments">
+          <div style="text-align:center;padding:20px;color:rgba(255,255,255,0.4)">
+            <div style="font-size:36px;margin-bottom:8px">📅</div>
+            <p>Loading appointments...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row -->
+    <div class="grid-2">
+      <!-- Recent Records -->
+      <div class="glass-card p-6">
+        <div class="flex-between mb-4">
+          <h3 class="section-title">Recent Records</h3>
+          <a href="/pages/medical.html" style="color:var(--primary-light);font-size:13px;text-decoration:none;font-weight:600">View all →</a>
+        </div>
+        <div id="recent-records">
+          <div style="text-align:center;padding:20px;color:rgba(255,255,255,0.4)">
+            <div style="font-size:36px;margin-bottom:8px">📋</div>
+            <p>Loading records...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="glass-card p-6">
+        <h3 class="section-title mb-4">Quick Actions</h3>
+        <div class="flex flex-col gap-3">
+          <a href="/pages/emergency.html" class="btn-danger" style="text-decoration:none;text-align:center;font-size:16px;padding:14px">🚨 Emergency SOS</a>
+          <a href="/pages/medicines.html" class="btn-accent" style="text-decoration:none;text-align:center;font-size:15px;padding:12px">💊 Add Medicine</a>
+          <a href="/pages/doctor.html" class="btn-primary" style="text-decoration:none;text-align:center;font-size:15px;padding:12px">👨‍⚕️ Book Appointment</a>
+          <a href="/pages/medical.html" class="btn-ghost" style="text-decoration:none;text-align:center;font-size:15px;padding:12px">📋 Upload Record</a>
+        </div>
+
+        <!-- AI Health Tip -->
+        <div id="health-tip" class="mt-4 p-4" style="background:rgba(46,204,113,0.08);border:1px solid rgba(46,204,113,0.2);border-radius:12px">
+          <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px">💡 Daily Health Tip</div>
+          <p style="font-size:13px;color:rgba(255,255,255,0.7)" id="tip-text">Loading...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- AI Chatbot FAB -->
+  <button id="chatbot-fab" onclick="toggleChatbot()" style="position:fixed;bottom:28px;right:28px;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;font-size:26px;cursor:pointer;box-shadow:0 4px 24px rgba(30,144,255,0.5);transition:all 0.3s;z-index:200">🤖</button>
+
+  <!-- Chatbot Window -->
+  <div id="chatbot-window" style="display:none;position:fixed;bottom:100px;right:28px;width:340px;height:440px;z-index:199" class="glass-card-strong flex-col">
+    <div style="padding:16px;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:space-between">
+      <div style="font-weight:700;font-size:15px">🤖 AI Health Assistant</div>
+      <button onclick="toggleChatbot()" style="background:none;border:none;color:rgba(255,255,255,0.6);font-size:18px;cursor:pointer">×</button>
+    </div>
+    <div id="chat-messages" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px"></div>
+    <div style="padding:12px;border-top:1px solid rgba(255,255,255,0.1);display:flex;gap-8:gap;gap:8px">
+      <input id="chat-input" class="form-input" style="flex:1;padding:10px 14px;font-size:14px" placeholder="Ask a health question..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()" class="btn-primary" style="padding:10px 16px;font-size:14px">→</button>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/scripts/app.js"></script>
+  <script src="/scripts/dashboard.js"></script>
+</body>
+</html>

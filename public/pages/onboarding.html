@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome – ElderCare Nexus</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--gradient-bg)">
+  <div style="width:100%;max-width:560px" class="fade-in">
+    <div class="glass-card-strong p-10">
+      <!-- Steps indicator -->
+      <div class="flex items-center gap-2 mb-8">
+        <div id="step-1-dot" style="width:32px;height:32px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">1</div>
+        <div style="flex:1;height:2px;background:rgba(255,255,255,0.15)" id="line-12"><div id="line-12-fill" style="height:100%;width:0%;background:var(--primary);transition:width 0.5s ease"></div></div>
+        <div id="step-2-dot" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">2</div>
+        <div style="flex:1;height:2px;background:rgba(255,255,255,0.15)" id="line-23"><div id="line-23-fill" style="height:100%;width:0%;background:var(--primary);transition:width 0.5s ease"></div></div>
+        <div id="step-3-dot" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">3</div>
+      </div>
+
+      <!-- Step 1: Welcome -->
+      <div id="step-1">
+        <div class="text-center mb-8">
+          <div style="font-size:56px;animation:float 3s ease-in-out infinite;display:block;margin-bottom:16px">🏥</div>
+          <h1 style="font-size:28px;font-weight:800;margin-bottom:10px">Welcome to ElderCare Nexus!</h1>
+          <p style="color:rgba(255,255,255,0.6)">Let's set up your health profile. It only takes 2 minutes.</p>
+        </div>
+        <div class="grid-2 gap-4 mb-6">
+          <div class="glass-card p-4 text-center"><div style="font-size:28px;margin-bottom:8px">💊</div><div style="font-size:13px;font-weight:600">Medicine Reminders</div></div>
+          <div class="glass-card p-4 text-center"><div style="font-size:28px;margin-bottom:8px">🚨</div><div style="font-size:13px;font-weight:600">Emergency SOS</div></div>
+          <div class="glass-card p-4 text-center"><div style="font-size:28px;margin-bottom:8px">👨‍⚕️</div><div style="font-size:13px;font-weight:600">Doctor Booking</div></div>
+          <div class="glass-card p-4 text-center"><div style="font-size:28px;margin-bottom:8px">📋</div><div style="font-size:13px;font-weight:600">Health Records</div></div>
+        </div>
+        <button class="btn-primary" style="width:100%;font-size:17px;padding:16px" onclick="goStep(2)">Get Started →</button>
+      </div>
+
+      <!-- Step 2: Health Info -->
+      <div id="step-2" style="display:none">
+        <h2 style="font-size:22px;font-weight:700;margin-bottom:6px">Your Health Profile</h2>
+        <p style="color:rgba(255,255,255,0.5);font-size:14px;margin-bottom:24px">This helps us personalize your experience</p>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Blood Group</label>
+            <select id="ob-blood" class="form-input">
+              <option value="">Select...</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select id="ob-gender" class="form-input">
+              <option value="">Select...</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <input id="ob-address" class="form-input" type="text" placeholder="Your city / area">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Medical Conditions (comma separated)</label>
+          <input id="ob-conditions" class="form-input" type="text" placeholder="e.g. Diabetes, Hypertension, Arthritis">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Allergies (comma separated)</label>
+          <input id="ob-allergies" class="form-input" type="text" placeholder="e.g. Penicillin, Pollen, Shellfish">
+        </div>
+        <div class="flex gap-3">
+          <button class="btn-ghost" style="flex:1;padding:14px" onclick="goStep(1)">← Back</button>
+          <button class="btn-primary" style="flex:2;padding:14px" onclick="saveAndNext()">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Emergency Contact -->
+      <div id="step-3" style="display:none">
+        <h2 style="font-size:22px;font-weight:700;margin-bottom:6px">Emergency Contact</h2>
+        <p style="color:rgba(255,255,255,0.5);font-size:14px;margin-bottom:24px">Who should we contact in case of emergency?</p>
+        <div class="form-group">
+          <label class="form-label">Contact Name</label>
+          <input id="ec-name" class="form-input" type="text" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input id="ec-phone" class="form-input" type="tel" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Relationship</label>
+          <select id="ec-relationship" class="form-input">
+            <option value="Spouse">Spouse</option>
+            <option value="Child">Child / Son / Daughter</option>
+            <option value="Sibling">Sibling</option>
+            <option value="Friend">Friend</option>
+            <option value="Caregiver">Professional Caregiver</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="flex gap-3">
+          <button class="btn-ghost" style="flex:1;padding:14px" onclick="goStep(2)">← Back</button>
+          <button class="btn-accent" style="flex:2;padding:14px;font-size:17px" onclick="completeOnboarding()">🎉 Let's Go!</button>
+        </div>
+        <button onclick="completeOnboarding()" style="width:100%;background:none;border:none;color:rgba(255,255,255,0.4);font-size:13px;margin-top:12px;cursor:pointer">Skip for now</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/scripts/app.js"></script>
+  <script>
+    if (!session.isLoggedIn()) window.location.href = '/pages/login.html';
+
+    function goStep(n) {
+      [1,2,3].forEach(i => {
+        document.getElementById(`step-${i}`).style.display = i === n ? 'block' : 'none';
+        const dot = document.getElementById(`step-${i}-dot`);
+        dot.style.background = i <= n ? 'var(--primary)' : 'rgba(255,255,255,0.15)';
+      });
+      if (n >= 2) document.getElementById('line-12-fill').style.width = '100%';
+      if (n >= 3) document.getElementById('line-23-fill').style.width = '100%';
+    }
+
+    async function saveAndNext() {
+      const updates = {
+        bloodGroup: document.getElementById('ob-blood').value,
+        gender: document.getElementById('ob-gender').value,
+        address: document.getElementById('ob-address').value,
+        medicalConditions: document.getElementById('ob-conditions').value.split(',').map(s=>s.trim()).filter(Boolean),
+        allergies: document.getElementById('ob-allergies').value.split(',').map(s=>s.trim()).filter(Boolean)
+      };
+      try {
+        await api.put('/auth/profile', updates);
+        goStep(3);
+      } catch(e) {
+        goStep(3); // proceed anyway
+      }
+    }
+
+    async function completeOnboarding() {
+      const name = document.getElementById('ec-name').value.trim();
+      const phone = document.getElementById('ec-phone').value.trim();
+      const relationship = document.getElementById('ec-relationship').value;
+      if (name && phone) {
+        try { await api.post('/emergency/contacts', { name, phone, relationship }); } catch(e) {}
+      }
+      showToast('Profile setup complete! Welcome aboard! 🎉', 'success');
+      setTimeout(() => window.location.href = '/pages/dashboard.html', 1000);
+    }
+  </script>
+</body>
+</html>

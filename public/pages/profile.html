@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile & Settings – ElderCare Nexus</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="flex items-center gap-3"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1E90FF,#2ECC71);display:flex;align-items:center;justify-content:center;">🏥</div><span style="font-size:16px;font-weight:800">ElderCare<span style="color:var(--primary)"> Nexus</span></span></div></div>
+    <nav class="sidebar-nav">
+      <a href="/pages/dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <a href="/pages/medical.html" class="nav-item"><span class="icon">🏥</span>Medical Records</a>
+      <a href="/pages/medicines.html" class="nav-item"><span class="icon">💊</span>Medicines</a>
+      <a href="/pages/emergency.html" class="nav-item"><span class="icon">🚨</span>Emergency SOS</a>
+      <a href="/pages/doctor.html" class="nav-item"><span class="icon">👨‍⚕️</span>Doctors</a>
+      <a href="/pages/finance.html" class="nav-item"><span class="icon">💰</span>Finance</a>
+      <a href="/pages/community.html" class="nav-item"><span class="icon">👥</span>Community</a>
+      <a href="/pages/profile.html" class="nav-item active"><span class="icon">👤</span>Profile</a>
+      <div style="margin-top:16px;padding:12px"><button data-logout class="btn-ghost" style="width:100%;font-size:14px;padding:10px">🚪 Logout</button></div>
+    </nav>
+  </aside>
+  <header class="topbar">
+    <button id="menu-toggle" style="background:none;border:none;color:white;font-size:22px;cursor:pointer">☰</button>
+    <div style="flex:1"><h1 class="page-title">Profile & Settings</h1></div>
+    <button id="save-btn" onclick="saveProfile()" class="btn-accent" style="padding:10px 20px;font-size:14px">Save Changes</button>
+  </header>
+
+  <main class="main-content">
+    <!-- Profile Header -->
+    <div class="glass-card-strong p-6 mb-6">
+      <div class="flex items-center gap-6 flex-wrap">
+        <div id="profile-avatar" class="avatar avatar-lg" style="cursor:pointer" onclick="document.getElementById('avatar-input').click()">?</div>
+        <input type="file" id="avatar-input" style="display:none" accept="image/*">
+        <div>
+          <h2 id="profile-name" style="font-size:24px;font-weight:700">Loading...</h2>
+          <div id="profile-email" style="color:rgba(255,255,255,0.5);margin:4px 0"></div>
+          <div class="flex gap-2 mt-2">
+            <span id="profile-role-badge" class="badge badge-primary">Patient</span>
+            <span id="profile-qr-btn" class="badge badge-success" style="cursor:pointer" onclick="toggleQR()">🔲 Health QR</span>
+          </div>
+        </div>
+        <div id="qr-container" style="display:none;margin-left:auto"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Personal Info Form -->
+      <div class="glass-card p-6">
+        <h3 class="section-title mb-4">Personal Information</h3>
+        <form id="profile-form">
+          <div class="form-group"><label class="form-label">Full Name</label><input id="pf-name" class="form-input" type="text" placeholder="Your full name"></div>
+          <div class="form-group"><label class="form-label">Phone</label><input id="pf-phone" class="form-input" type="tel" placeholder="+91 98765 43210"></div>
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">Age</label><input id="pf-age" class="form-input" type="number" placeholder="65" min="1"></div>
+            <div class="form-group"><label class="form-label">Gender</label>
+              <select id="pf-gender" class="form-input"><option value="">Select...</option><option>male</option><option>female</option><option>other</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label class="form-label">Blood Group</label>
+            <select id="pf-blood" class="form-input"><option value="">Select...</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">Address</label><input id="pf-address" class="form-input" type="text" placeholder="City, State"></div>
+          <div class="form-group"><label class="form-label">Medical Conditions (comma separated)</label><input id="pf-conditions" class="form-input" type="text" placeholder="Diabetes, Hypertension..."></div>
+          <div class="form-group"><label class="form-label">Allergies (comma separated)</label><input id="pf-allergies" class="form-input" type="text" placeholder="Penicillin, Pollen..."></div>
+        </form>
+      </div>
+
+      <!-- Settings & Security -->
+      <div class="flex flex-col gap-4">
+        <!-- Change Password -->
+        <div class="glass-card p-6">
+          <h3 class="section-title mb-4">🔐 Change Password</h3>
+          <form id="pwd-form">
+            <div class="form-group"><label class="form-label">Current Password</label><input id="pwd-current" class="form-input" type="password" placeholder="Current password"></div>
+            <div class="form-group"><label class="form-label">New Password</label><input id="pwd-new" class="form-input" type="password" placeholder="New password (min. 6 chars)"></div>
+            <div class="form-group"><label class="form-label">Confirm New</label><input id="pwd-confirm" class="form-input" type="password" placeholder="Confirm new password"></div>
+            <button type="submit" class="btn-primary" style="width:100%;padding:12px">Update Password</button>
+          </form>
+        </div>
+
+        <!-- Voice & Accessibility Settings -->
+        <div class="glass-card p-6">
+          <h3 class="section-title mb-4">⚙️ Accessibility</h3>
+          <div class="flex flex-col gap-4">
+            <div class="flex-between">
+              <div><div style="font-weight:600;font-size:15px">🎤 Voice Commands</div><div style="font-size:13px;color:rgba(255,255,255,0.5)">Navigate using your voice</div></div>
+              <button onclick="startVoice()" class="btn-primary" style="padding:9px 18px;font-size:14px">Activate</button>
+            </div>
+            <div class="flex-between">
+              <div><div style="font-weight:600;font-size:15px">🔔 Notifications</div><div style="font-size:13px;color:rgba(255,255,255,0.5)">Medicine & appointment alerts</div></div>
+              <label style="cursor:pointer">
+                <input type="checkbox" id="notif-toggle" checked style="display:none" onchange="showToast('Notification setting saved','info')">
+                <div id="toggle-ui" onclick="document.getElementById('notif-toggle').click(); this.style.background=document.getElementById('notif-toggle').checked?'var(--primary)':'rgba(255,255,255,0.15)'" style="width:48px;height:26px;border-radius:13px;background:var(--primary);transition:background 0.3s;position:relative">
+                  <div style="position:absolute;width:20px;height:20px;border-radius:50%;background:white;top:3px;left:3px;transition:left 0.3s"></div>
+                </div>
+              </label>
+            </div>
+            <div class="flex-between">
+              <div><div style="font-weight:600;font-size:15px">🔤 Large Text Mode</div><div style="font-size:13px;color:rgba(255,255,255,0.5)">Increase text size for readability</div></div>
+              <button onclick="toggleLargeText()" class="btn-ghost" style="padding:9px 18px;font-size:14px" id="large-text-btn">Enable</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="glass-card p-5" style="border-color:rgba(231,76,60,0.2);background:rgba(231,76,60,0.03)">
+          <h3 style="color:var(--danger);font-weight:700;margin-bottom:12px">⚠️ Danger Zone</h3>
+          <button onclick="logout()" class="btn-danger" style="width:100%;padding:12px;font-size:15px">🚪 Sign Out of All Devices</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/scripts/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!session.requireAuth()) return;
+      try {
+        const data = await api.get('/auth/profile');
+        const u = data.user;
+        document.getElementById('pf-name').value = u.name || '';
+        document.getElementById('pf-phone').value = u.phone || '';
+        document.getElementById('pf-age').value = u.age || '';
+        document.getElementById('pf-gender').value = u.gender || '';
+        document.getElementById('pf-blood').value = u.bloodGroup || '';
+        document.getElementById('pf-address').value = u.address || '';
+        document.getElementById('pf-conditions').value = (u.medicalConditions || []).join(', ');
+        document.getElementById('pf-allergies').value = (u.allergies || []).join(', ');
+        document.getElementById('profile-name').textContent = u.name;
+        document.getElementById('profile-email').textContent = u.email;
+        document.getElementById('profile-avatar').textContent = getInitials(u.name);
+        document.getElementById('profile-role-badge').textContent = u.role?.charAt(0).toUpperCase() + u.role?.slice(1) || 'Patient';
+      } catch(e) { showToast('Failed to load profile', 'error'); }
+    });
+
+    async function saveProfile() {
+      const btn = document.getElementById('save-btn');
+      btn.disabled = true; btn.textContent = 'Saving...';
+      try {
+        await api.put('/auth/profile', {
+          name: document.getElementById('pf-name').value,
+          phone: document.getElementById('pf-phone').value,
+          age: parseInt(document.getElementById('pf-age').value) || null,
+          gender: document.getElementById('pf-gender').value,
+          bloodGroup: document.getElementById('pf-blood').value,
+          address: document.getElementById('pf-address').value,
+          medicalConditions: document.getElementById('pf-conditions').value.split(',').map(s=>s.trim()).filter(Boolean),
+          allergies: document.getElementById('pf-allergies').value.split(',').map(s=>s.trim()).filter(Boolean)
+        });
+        showToast('Profile saved!', 'success');
+      } catch(e) { showToast(e.message, 'error'); }
+      btn.disabled = false; btn.textContent = 'Save Changes';
+    }
+
+    document.getElementById('pwd-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const np = document.getElementById('pwd-new').value;
+      if (np !== document.getElementById('pwd-confirm').value) { showToast('Passwords do not match', 'error'); return; }
+      try {
+        await api.put('/auth/change-password', { currentPassword: document.getElementById('pwd-current').value, newPassword: np });
+        showToast('Password changed!', 'success');
+        e.target.reset();
+      } catch(e) { showToast(e.message, 'error'); }
+    });
+
+    function toggleQR() { const c = document.getElementById('qr-container'); if (c.style.display === 'none') { c.style.display = 'block'; generateHealthQR('qr-container'); } else c.style.display = 'none'; }
+
+    let largeText = false;
+    function toggleLargeText() {
+      largeText = !largeText;
+      document.body.style.fontSize = largeText ? '20px' : '16px';
+      document.getElementById('large-text-btn').textContent = largeText ? 'Disable' : 'Enable';
+      showToast(largeText ? 'Large text enabled' : 'Large text disabled', 'info');
+    }
+  </script>
+</body>
+</html>

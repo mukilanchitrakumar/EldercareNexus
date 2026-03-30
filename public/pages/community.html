@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community – ElderCare Nexus</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="flex items-center gap-3"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1E90FF,#2ECC71);display:flex;align-items:center;justify-content:center;">🏥</div><span style="font-size:16px;font-weight:800">ElderCare<span style="color:var(--primary)"> Nexus</span></span></div></div>
+    <nav class="sidebar-nav">
+      <a href="/pages/dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <div class="nav-section-title">Health</div>
+      <a href="/pages/medical.html" class="nav-item"><span class="icon">🏥</span>Medical Records</a>
+      <a href="/pages/medicines.html" class="nav-item"><span class="icon">💊</span>Medicines</a>
+      <a href="/pages/emergency.html" class="nav-item"><span class="icon">🚨</span>Emergency SOS</a>
+      <div class="nav-section-title">Care</div>
+      <a href="/pages/doctor.html" class="nav-item"><span class="icon">👨‍⚕️</span>Doctors</a>
+      <div class="nav-section-title">Finance</div>
+      <a href="/pages/finance.html" class="nav-item"><span class="icon">💰</span>Finance</a>
+      <div class="nav-section-title">More</div>
+      <a href="/pages/community.html" class="nav-item active"><span class="icon">👥</span>Community</a>
+      <a href="/pages/profile.html" class="nav-item"><span class="icon">👤</span>Profile</a>
+      <div style="margin-top:16px;padding:12px"><button data-logout class="btn-ghost" style="width:100%;font-size:14px;padding:10px">🚪 Logout</button></div>
+    </nav>
+  </aside>
+  <header class="topbar">
+    <button id="menu-toggle" style="background:none;border:none;color:white;font-size:22px;cursor:pointer">☰</button>
+    <div style="flex:1"><h1 class="page-title">Community</h1><p style="font-size:13px;color:rgba(255,255,255,0.5)">Connect with others, share experiences, get support</p></div>
+  </header>
+  <main class="main-content">
+    <div class="grid-2 mb-6">
+      <!-- Health Tips -->
+      <div class="glass-card p-6">
+        <h2 class="section-title mb-4">💡 Daily Health Tips</h2>
+        <div class="flex flex-col gap-3">
+          <div class="glass-card p-4" style="border-left:3px solid var(--accent)">
+            <div style="font-weight:600;margin-bottom:4px">Stay Active Indoors 🏃</div>
+            <p style="font-size:13px;color:rgba(255,255,255,0.6)">Simple chair exercises can improve circulation and strength. Try 10 minutes of gentle movements every morning before starting your day.</p>
+            <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:8px">Medical Team · Today</div>
+          </div>
+          <div class="glass-card p-4" style="border-left:3px solid var(--primary)">
+            <div style="font-weight:600;margin-bottom:4px">Hydration Reminder 💧</div>
+            <p style="font-size:13px;color:rgba(255,255,255,0.6)">Many seniors don't feel thirsty even when dehydrated. Set reminders to drink water every 2 hours throughout the day.</p>
+            <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:8px">Nutritionist · Yesterday</div>
+          </div>
+          <div class="glass-card p-4" style="border-left:3px solid #9b59b6">
+            <div style="font-weight:600;margin-bottom:4px">Mind & Memory 🧠</div>
+            <p style="font-size:13px;color:rgba(255,255,255,0.6)">Crossword puzzles, reading, and social interactions keep your brain sharp. Try a new activity each week.</p>
+            <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:8px">Dr. Sharma · 2 days ago</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discussion Forum -->
+      <div class="glass-card p-6">
+        <div class="flex-between mb-4">
+          <h2 class="section-title">💬 Community Forum</h2>
+          <button onclick="openModal('post-modal')" class="btn-primary" style="padding:8px 16px;font-size:13px">+ Post</button>
+        </div>
+        <div id="forum-posts" class="flex flex-col gap-3">
+          <!-- Static community posts -->
+          <div class="glass-card p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="avatar" style="width:32px;height:32px;font-size:14px">RK</div>
+              <div><div style="font-size:13px;font-weight:600">Rajesh Kumar</div><div style="font-size:11px;color:rgba(255,255,255,0.4)">2 hours ago</div></div>
+              <span class="badge badge-primary" style="font-size:11px;margin-left:auto">Diabetes</span>
+            </div>
+            <p style="font-size:13px;color:rgba(255,255,255,0.7)">Has anyone tried the new sugar-free diet plan recommended by Dr. Meera? Wanted to hear from others who've experienced it.</p>
+            <div style="margin-top:10px;display:flex;gap:12px;font-size:12px;color:rgba(255,255,255,0.4)">
+              <button style="background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:12px" onclick="this.style.color='var(--primary-light)'">👍 12 Likes</button>
+              <span>💬 5 Replies</span>
+            </div>
+          </div>
+          <div class="glass-card p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="avatar" style="width:32px;height:32px;font-size:14px;background:linear-gradient(135deg,#2ECC71,#27ae60)">PD</div>
+              <div><div style="font-size:13px;font-weight:600">Priya Devi</div><div style="font-size:11px;color:rgba(255,255,255,0.4)">5 hours ago</div></div>
+              <span class="badge badge-success" style="font-size:11px;margin-left:auto">Exercise</span>
+            </div>
+            <p style="font-size:13px;color:rgba(255,255,255,0.7)">Started daily morning walks 3 weeks ago. Blood pressure has improved significantly! So grateful for this community's support. 🙏</p>
+            <div style="margin-top:10px;display:flex;gap:12px;font-size:12px;color:rgba(255,255,255,0.4)">
+              <button style="background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:12px" onclick="this.style.color='var(--primary-light)'">👍 28 Likes</button>
+              <span>💬 15 Replies</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wellness Activities -->
+    <div class="glass-card p-6">
+      <h2 class="section-title mb-4">🎯 Wellness Activities</h2>
+      <div class="grid-4">
+        <div class="glass-card p-4 text-center">
+          <div style="font-size:32px;margin-bottom:8px">🧘</div>
+          <div style="font-weight:600;margin-bottom:4px">Gentle Yoga</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:12px">Daily · 30 min</div>
+          <div class="badge badge-success">Enrolled</div>
+        </div>
+        <div class="glass-card p-4 text-center">
+          <div style="font-size:32px;margin-bottom:8px">🎵</div>
+          <div style="font-weight:600;margin-bottom:4px">Music Therapy</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:12px">Wednesdays · 1 hr</div>
+          <button class="btn-primary" style="padding:7px 16px;font-size:13px" onclick="showToast('Enrolled in Music Therapy! 🎵','success')">Join</button>
+        </div>
+        <div class="glass-card p-4 text-center">
+          <div style="font-size:32px;margin-bottom:8px">♟️</div>
+          <div style="font-weight:600;margin-bottom:4px">Brain Games</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:12px">Daily online</div>
+          <button class="btn-accent" style="padding:7px 16px;font-size:13px" onclick="showToast('Opening Brain Games...','info')">Play Now</button>
+        </div>
+        <div class="glass-card p-4 text-center">
+          <div style="font-size:32px;margin-bottom:8px">📚</div>
+          <div style="font-weight:600;margin-bottom:4px">Book Club</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:12px">Fridays · 2 hrs</div>
+          <button class="btn-ghost" style="padding:7px 16px;font-size:13px" onclick="showToast('Joined Book Club! 📚','success')">Join</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Post Modal -->
+  <div class="modal-overlay" id="post-modal">
+    <div class="modal-box">
+      <div class="flex-between mb-6"><h2 style="font-size:20px;font-weight:700">Share with Community</h2><button onclick="closeModal('post-modal')" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:22px;cursor:pointer">×</button></div>
+      <form onsubmit="submitPost(event)">
+        <div class="form-group"><label class="form-label">Topic</label>
+          <select class="form-input"><option>General</option><option>Diabetes</option><option>Hypertension</option><option>Exercise</option><option>Diet</option><option>Mental Health</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Your Post</label><textarea class="form-input" rows="4" style="resize:vertical" placeholder="Share your experience, ask a question, or offer advice..."></textarea></div>
+        <div class="flex gap-3">
+          <button type="button" onclick="closeModal('post-modal')" class="btn-ghost" style="flex:1;padding:14px">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex:2;padding:14px">Share Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/scripts/app.js"></script>
+  <script>
+    if (!session.requireAuth()) { /* handled */ }
+    function submitPost(e) {
+      e.preventDefault();
+      showToast('Post shared with the community! 🎉', 'success');
+      closeModal('post-modal');
+    }
+  </script>
+</body>
+</html>

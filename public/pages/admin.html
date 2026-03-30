@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – ElderCare Nexus</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="flex items-center gap-3"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1E90FF,#2ECC71);display:flex;align-items:center;justify-content:center;">🏥</div><span style="font-size:16px;font-weight:800">ElderCare<span style="color:var(--primary)"> Nexus</span></span></div></div>
+    <nav class="sidebar-nav">
+      <a href="/pages/dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <a href="/pages/admin.html" class="nav-item active"><span class="icon">🛡️</span>Admin Panel</a>
+      <div style="margin-top:16px;padding:12px"><button data-logout class="btn-ghost" style="width:100%;font-size:14px;padding:10px">🚪 Logout</button></div>
+    </nav>
+  </aside>
+
+  <header class="topbar">
+    <div style="flex:1"><h1 class="page-title">🛡️ Admin Dashboard</h1><p style="font-size:13px;color:rgba(255,255,255,0.5)">System overview and user management</p></div>
+    <span class="badge badge-danger">Admin Access</span>
+  </header>
+
+  <main class="main-content">
+    <!-- Stats -->
+    <div class="grid-4 mb-6">
+      <div class="stat-card"><div class="flex-between mb-3"><span style="font-size:13px;color:rgba(255,255,255,0.5)">TOTAL USERS</span><span>👥</span></div><div style="font-size:32px;font-weight:800;color:var(--primary)" id="admin-users">—</div></div>
+      <div class="stat-card"><div class="flex-between mb-3"><span style="font-size:13px;color:rgba(255,255,255,0.5)">PATIENTS</span><span>🧓</span></div><div style="font-size:32px;font-weight:800;color:var(--accent)" id="admin-patients">—</div></div>
+      <div class="stat-card"><div class="flex-between mb-3"><span style="font-size:13px;color:rgba(255,255,255,0.5)">DOCTORS</span><span>👨‍⚕️</span></div><div style="font-size:32px;font-weight:800;color:#e67e22" id="admin-doctors">—</div></div>
+      <div class="stat-card"><div class="flex-between mb-3"><span style="font-size:13px;color:rgba(255,255,255,0.5)">CAREGIVERS</span><span>👩‍⚕️</span></div><div style="font-size:32px;font-weight:800;color:#9b59b6" id="admin-caregivers">—</div></div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="glass-card p-6">
+      <div class="flex-between mb-4">
+        <h2 class="section-title">All Users</h2>
+        <input id="user-search" class="form-input" style="width:220px;padding:8px 14px;font-size:14px" placeholder="🔍 Search users...">
+      </div>
+      <div id="users-table">
+        <div style="text-align:center;padding:40px;color:rgba(255,255,255,0.4)">Loading users...</div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/scripts/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!session.requireAuth()) return;
+      const user = session.get();
+      if (user?.role !== 'admin') { showToast('Admin access required', 'error'); setTimeout(() => window.location.href = '/pages/dashboard.html', 1500); return; }
+      await loadUsers();
+      document.getElementById('user-search').addEventListener('input', (e) => filterUsers(e.target.value));
+    });
+
+    let allUsers = [];
+    async function loadUsers() {
+      try {
+        const data = await api.get('/auth/users');
+        allUsers = data.users || [];
+        document.getElementById('admin-users').textContent = allUsers.length;
+        document.getElementById('admin-patients').textContent = allUsers.filter(u => u.role === 'patient').length;
+        document.getElementById('admin-doctors').textContent = allUsers.filter(u => u.role === 'doctor').length;
+        document.getElementById('admin-caregivers').textContent = allUsers.filter(u => u.role === 'caregiver').length;
+        renderUsers(allUsers);
+      } catch(e) { showToast('Failed to load users (admin required)', 'error'); }
+    }
+
+    function filterUsers(q) {
+      const filtered = allUsers.filter(u => u.name?.toLowerCase().includes(q.toLowerCase()) || u.email?.toLowerCase().includes(q.toLowerCase()));
+      renderUsers(filtered);
+    }
+
+    function renderUsers(users) {
+      const roleColors = { patient:'badge-primary', doctor:'badge-success', caregiver:'badge-warning', admin:'badge-danger' };
+      document.getElementById('users-table').innerHTML = users.length === 0 ?
+        '<p style="text-align:center;padding:40px;color:rgba(255,255,255,0.4)">No users found</p>' :
+        `<table class="table-glass"><thead><tr><th>User</th><th>Role</th><th>Email</th><th>Phone</th><th>Joined</th><th>Status</th></tr></thead>
+        <tbody>${users.map(u => `<tr>
+          <td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="width:36px;height:36px;font-size:14px">${getInitials(u.name)}</div><div style="font-weight:600">${u.name}</div></div></td>
+          <td><span class="badge ${roleColors[u.role] || 'badge-primary'}" style="font-size:12px">${u.role}</span></td>
+          <td style="font-size:13px;color:rgba(255,255,255,0.6)">${u.email}</td>
+          <td style="font-size:13px;color:rgba(255,255,255,0.6)">${u.phone || '—'}</td>
+          <td style="font-size:13px;color:rgba(255,255,255,0.5)">${formatDate(u.createdAt)}</td>
+          <td><span class="badge ${u.isActive ? 'badge-success' : 'badge-danger'}" style="font-size:11px">${u.isActive ? 'Active' : 'Inactive'}</span></td>
+        </tr>`).join('')}</tbody></table>`;
+    }
+  </script>
+</body>
+</html>

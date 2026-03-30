@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Records – ElderCare Nexus</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="flex items-center gap-3"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1E90FF,#2ECC71);display:flex;align-items:center;justify-content:center;font-size:18px">🏥</div><span style="font-size:16px;font-weight:800">ElderCare<span style="color:var(--primary)"> Nexus</span></span></div></div>
+    <nav class="sidebar-nav">
+      <a href="/pages/dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <div class="nav-section-title">Health</div>
+      <a href="/pages/medical.html" class="nav-item active"><span class="icon">🏥</span>Medical Records</a>
+      <a href="/pages/medicines.html" class="nav-item"><span class="icon">💊</span>Medicines</a>
+      <a href="/pages/emergency.html" class="nav-item"><span class="icon">🚨</span>Emergency SOS</a>
+      <div class="nav-section-title">Care</div>
+      <a href="/pages/doctor.html" class="nav-item"><span class="icon">👨‍⚕️</span>Doctors</a>
+      <div class="nav-section-title">Finance</div>
+      <a href="/pages/finance.html" class="nav-item"><span class="icon">💰</span>Finance</a>
+      <div class="nav-section-title">More</div>
+      <a href="/pages/community.html" class="nav-item"><span class="icon">👥</span>Community</a>
+      <a href="/pages/profile.html" class="nav-item"><span class="icon">👤</span>Profile</a>
+      <div style="margin-top:16px;padding:12px"><button data-logout class="btn-ghost" style="width:100%;font-size:14px;padding:10px">🚪 Logout</button></div>
+    </nav>
+  </aside>
+
+  <header class="topbar">
+    <button id="menu-toggle" style="background:none;border:none;color:white;font-size:22px;cursor:pointer">☰</button>
+    <div style="flex:1"><h1 class="page-title">Medical Records</h1><p style="font-size:13px;color:rgba(255,255,255,0.5)">Your complete health history</p></div>
+    <button onclick="openModal('add-record-modal')" class="btn-primary" style="padding:10px 20px;font-size:14px">+ Add Record</button>
+  </header>
+
+  <main class="main-content">
+    <!-- Filter Chips -->
+    <div class="flex flex-wrap gap-3 mb-6">
+      <button onclick="filterBy('all')" class="chip active" id="chip-all">All Records</button>
+      <button onclick="filterBy('diagnosis')" class="chip" id="chip-diagnosis">🔬 Diagnosis</button>
+      <button onclick="filterBy('lab_report')" class="chip" id="chip-lab_report">🧪 Lab Reports</button>
+      <button onclick="filterBy('prescription')" class="chip" id="chip-prescription">📝 Prescriptions</button>
+      <button onclick="filterBy('xray')" class="chip" id="chip-xray">🦴 X-Ray</button>
+      <button onclick="filterBy('vaccination')" class="chip" id="chip-vaccination">💉 Vaccines</button>
+      <input id="search-records" class="form-input" style="width:220px;padding:8px 14px;font-size:14px" placeholder="🔍 Search records...">
+    </div>
+
+    <!-- Records Grid -->
+    <div id="records-container">
+      <div style="text-align:center;padding:60px;color:rgba(255,255,255,0.4)">
+        <div style="font-size:48px;margin-bottom:12px">📋</div>
+        <p style="font-size:18px;font-weight:500">Loading records...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Record Modal -->
+  <div class="modal-overlay" id="add-record-modal">
+    <div class="modal-box">
+      <div class="flex-between mb-6"><h2 style="font-size:20px;font-weight:700">Add Medical Record</h2><button onclick="closeModal('add-record-modal')" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:22px;cursor:pointer">×</button></div>
+      <form id="add-record-form" enctype="multipart/form-data">
+        <div class="form-group">
+          <label class="form-label">Record Type</label>
+          <select id="rec-type" class="form-input">
+            <option value="diagnosis">🔬 Diagnosis</option>
+            <option value="lab_report">🧪 Lab Report</option>
+            <option value="prescription">📝 Prescription</option>
+            <option value="xray">🦴 X-Ray / Scan</option>
+            <option value="vaccination">💉 Vaccination</option>
+            <option value="surgery">🏥 Surgery</option>
+            <option value="other">📄 Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Title *</label>
+          <input id="rec-title" class="form-input" type="text" placeholder="e.g. Annual Blood Test Results" required>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Doctor Name</label>
+            <input id="rec-doctor" class="form-input" type="text" placeholder="Dr. Name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input id="rec-date" class="form-input" type="date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hospital / Lab</label>
+          <input id="rec-hospital" class="form-input" type="text" placeholder="Hospital or lab name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="rec-description" class="form-input" rows="3" style="resize:vertical" placeholder="Notes, findings, observations..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Attach File</label>
+          <input id="rec-file" class="form-input" type="file" style="padding:10px" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+          <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:6px">PDF, images, Word docs — max 10MB</p>
+        </div>
+        <div class="flex gap-3">
+          <button type="button" onclick="closeModal('add-record-modal')" class="btn-ghost" style="flex:1;padding:14px">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex:2;padding:14px">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/scripts/app.js"></script>
+  <script src="/scripts/medical.js"></script>
+</body>
+</html>

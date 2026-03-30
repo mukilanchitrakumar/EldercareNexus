@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance – ElderCare Nexus</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="flex items-center gap-3"><div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1E90FF,#2ECC71);display:flex;align-items:center;justify-content:center;">🏥</div><span style="font-size:16px;font-weight:800">ElderCare<span style="color:var(--primary)"> Nexus</span></span></div></div>
+    <nav class="sidebar-nav">
+      <a href="/pages/dashboard.html" class="nav-item"><span class="icon">📊</span>Dashboard</a>
+      <div class="nav-section-title">Health</div>
+      <a href="/pages/medical.html" class="nav-item"><span class="icon">🏥</span>Medical Records</a>
+      <a href="/pages/medicines.html" class="nav-item"><span class="icon">💊</span>Medicines</a>
+      <a href="/pages/emergency.html" class="nav-item"><span class="icon">🚨</span>Emergency SOS</a>
+      <div class="nav-section-title">Care</div>
+      <a href="/pages/doctor.html" class="nav-item"><span class="icon">👨‍⚕️</span>Doctors</a>
+      <div class="nav-section-title">Finance</div>
+      <a href="/pages/finance.html" class="nav-item active"><span class="icon">💰</span>Finance</a>
+      <div class="nav-section-title">More</div>
+      <a href="/pages/community.html" class="nav-item"><span class="icon">👥</span>Community</a>
+      <a href="/pages/profile.html" class="nav-item"><span class="icon">👤</span>Profile</a>
+      <div style="margin-top:16px;padding:12px"><button data-logout class="btn-ghost" style="width:100%;font-size:14px;padding:10px">🚪 Logout</button></div>
+    </nav>
+  </aside>
+  <header class="topbar">
+    <button id="menu-toggle" style="background:none;border:none;color:white;font-size:22px;cursor:pointer">☰</button>
+    <div style="flex:1"><h1 class="page-title">Finance Manager</h1><p style="font-size:13px;color:rgba(255,255,255,0.5)">Track healthcare expenses and insurance</p></div>
+    <div class="flex gap-3">
+      <button onclick="showFinTab('expenses')" class="chip active" id="fintab-expenses">💸 Expenses</button>
+      <button onclick="showFinTab('insurance')" class="chip" id="fintab-insurance">🛡️ Insurance</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Summary Stats -->
+    <div class="grid-4 mb-6">
+      <div class="stat-card"><div class="flex-between mb-2"><span style="font-size:13px;color:rgba(255,255,255,0.5)">TOTAL EXPENSES</span><span style="font-size:20px">💸</span></div><div style="font-size:26px;font-weight:800;color:var(--danger)" id="sum-total">₹0</div></div>
+      <div class="stat-card"><div class="flex-between mb-2"><span style="font-size:13px;color:rgba(255,255,255,0.5)">THIS MONTH</span><span style="font-size:20px">📅</span></div><div style="font-size:26px;font-weight:800;color:var(--warning)" id="sum-month">₹0</div></div>
+      <div class="stat-card"><div class="flex-between mb-2"><span style="font-size:13px;color:rgba(255,255,255,0.5)">INSURANCE POLICIES</span><span style="font-size:20px">🛡️</span></div><div style="font-size:26px;font-weight:800;color:var(--accent)" id="sum-policies">0</div></div>
+      <div class="stat-card"><div class="flex-between mb-2"><span style="font-size:13px;color:rgba(255,255,255,0.5)">TOTAL COVERAGE</span><span style="font-size:20px">🏦</span></div><div style="font-size:26px;font-weight:800;color:var(--primary)" id="sum-coverage">₹0</div></div>
+    </div>
+
+    <!-- Expenses Tab -->
+    <div id="fin-expenses">
+      <div class="flex-between mb-4">
+        <h2 class="section-title">Expense Tracker</h2>
+        <button onclick="openModal('add-expense-modal')" class="btn-primary" style="padding:10px 20px;font-size:14px">+ Add Expense</button>
+      </div>
+      <!-- Category Chips -->
+      <div class="flex flex-wrap gap-2 mb-4">
+        <button onclick="loadExpenses('all')" class="chip active" id="expcat-all">All</button>
+        <button onclick="loadExpenses('medicine')" class="chip" id="expcat-medicine">💊</button>
+        <button onclick="loadExpenses('doctor')" class="chip" id="expcat-doctor">👨‍⚕️</button>
+        <button onclick="loadExpenses('hospital')" class="chip" id="expcat-hospital">🏥</button>
+        <button onclick="loadExpenses('lab_test')" class="chip" id="expcat-lab_test">🧪</button>
+        <button onclick="loadExpenses('insurance')" class="chip" id="expcat-insurance">🛡️</button>
+      </div>
+      <div id="expenses-list" class="glass-card p-6">
+        <div style="text-align:center;padding:20px;color:rgba(255,255,255,0.4)">Loading expenses...</div>
+      </div>
+    </div>
+
+    <!-- Insurance Tab -->
+    <div id="fin-insurance" style="display:none">
+      <div class="flex-between mb-4">
+        <h2 class="section-title">Insurance Policies</h2>
+        <button onclick="openModal('add-insurance-modal')" class="btn-primary" style="padding:10px 20px;font-size:14px">+ Add Policy</button>
+      </div>
+      <div id="insurance-list">
+        <div style="text-align:center;padding:20px;color:rgba(255,255,255,0.4)">Loading insurance...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Expense Modal -->
+  <div class="modal-overlay" id="add-expense-modal">
+    <div class="modal-box">
+      <div class="flex-between mb-6"><h2 style="font-size:20px;font-weight:700">Add Expense</h2><button onclick="closeModal('add-expense-modal')" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:22px;cursor:pointer">×</button></div>
+      <form id="add-expense-form">
+        <div class="form-group"><label class="form-label">Category</label>
+          <select id="exp-cat" class="form-input"><option value="medicine">💊 Medicine</option><option value="doctor">👨‍⚕️ Doctor</option><option value="hospital">🏥 Hospital</option><option value="lab_test">🧪 Lab Test</option><option value="insurance">🛡️ Insurance</option><option value="equipment">🩺 Equipment</option><option value="other">📄 Other</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Title *</label><input id="exp-title" class="form-input" type="text" placeholder="e.g. Monthly medicines" required></div>
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">Amount (₹) *</label><input id="exp-amount" class="form-input" type="number" placeholder="500" min="0" required></div>
+          <div class="form-group"><label class="form-label">Date</label><input id="exp-date" class="form-input" type="date"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Payment Method</label>
+          <select id="exp-payment" class="form-input"><option value="cash">Cash</option><option value="card">Debit/Credit Card</option><option value="upi">UPI</option><option value="insurance">Insurance Covered</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Description</label><input id="exp-desc" class="form-input" type="text" placeholder="Additional notes..."></div>
+        <div class="flex gap-3">
+          <button type="button" onclick="closeModal('add-expense-modal')" class="btn-ghost" style="flex:1;padding:14px">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex:2;padding:14px">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Insurance Modal -->
+  <div class="modal-overlay" id="add-insurance-modal">
+    <div class="modal-box">
+      <div class="flex-between mb-6"><h2 style="font-size:20px;font-weight:700">Add Insurance Policy</h2><button onclick="closeModal('add-insurance-modal')" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:22px;cursor:pointer">×</button></div>
+      <form id="add-insurance-form">
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">Provider *</label><input id="ins-provider" class="form-input" type="text" placeholder="e.g. LIC, Star Health" required></div>
+          <div class="form-group"><label class="form-label">Policy Number *</label><input id="ins-policy" class="form-input" type="text" placeholder="Policy number" required></div>
+        </div>
+        <div class="form-group"><label class="form-label">Policy Name</label><input id="ins-name" class="form-input" type="text" placeholder="e.g. Senior Citizen Health Plan"></div>
+        <div class="form-group"><label class="form-label">Type</label>
+          <select id="ins-type" class="form-input"><option value="health">Health</option><option value="life">Life</option><option value="dental">Dental</option><option value="critical_illness">Critical Illness</option><option value="accident">Accident</option></select>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">Sum Assured (₹)</label><input id="ins-coverage" class="form-input" type="number" placeholder="500000"></div>
+          <div class="form-group"><label class="form-label">Premium (₹)/yr</label><input id="ins-premium" class="form-input" type="number" placeholder="15000"></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">Start Date *</label><input id="ins-start" class="form-input" type="date" required></div>
+          <div class="form-group"><label class="form-label">Expiry Date *</label><input id="ins-expiry" class="form-input" type="date" required></div>
+        </div>
+        <div class="flex gap-3">
+          <button type="button" onclick="closeModal('add-insurance-modal')" class="btn-ghost" style="flex:1;padding:14px">Cancel</button>
+          <button type="submit" class="btn-accent" style="flex:2;padding:14px">Save Policy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="/scripts/app.js"></script>
+  <script src="/scripts/finance.js"></script>
+</body>
+</html>
